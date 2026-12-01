@@ -151,3 +151,16 @@ type = "ssh"
 name = "upstream"
 url = "https://github.com/catppuccin/opencode.git"
 type = "https"
+
+[[trees.repos]]
+name = "theherk/zoxide"
+
+[[trees.repos.remotes]]
+name = "origin"
+url = "git@github.com:theherk/zoxide.git"
+type = "ssh"
+
+[[trees.repos.remotes]]
+name = "upstream"
+url = "https://github.com/ajeetdsouza/zoxide.git"
+type = "https"
