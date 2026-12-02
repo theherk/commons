@@ -833,6 +833,7 @@
     "servers": {
       "semble": {
         "type": "local",
+        "protocol": "2026-07-28",
         "command": [
           "uvx",
           "--from",
