@@ -28,6 +28,8 @@ now(function()
       return {
         CmpBorder = { fg = colors.surface1 },
         FloatBorder = { fg = colors.surface1 },
+        Cursor = { bg = colors.sapphire, fg = colors.base },
+        TermCursor = { bg = colors.sapphire, fg = colors.base },
       }
     end,
     flavour = flavour,
@@ -74,6 +76,8 @@ now(function()
         return {
           CmpBorder = { fg = colors.surface1 },
           FloatBorder = { fg = colors.surface1 },
+          Cursor = { bg = colors.sapphire, fg = colors.base },
+          TermCursor = { bg = colors.sapphire, fg = colors.base },
         }
       end,
       flavour = flav,
