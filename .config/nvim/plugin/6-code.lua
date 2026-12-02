@@ -7,6 +7,33 @@ later(function()
   require("treewalker").setup()
 end)
 
+-- Stop treesitter from concealing link syntax in markdown ([title](url) stays raw).
+-- Concealed URLs break wrapping: Neovim wraps using the unconcealed width, leaving gaps.
+-- The conceal lives in the bundled markdown_inline highlights query, and `; extends` can't remove
+-- it, so we rebuild the query at startup with those blocks dropped. This tracks upstream updates.
+-- `now` (not `later`) so the patch is registered before the first markdown buffer compiles the query.
+now(function()
+  local parts = {}
+  for _, file in ipairs(vim.treesitter.query.get_files("markdown_inline", "highlights")) do
+    parts[#parts + 1] = table.concat(vim.fn.readfile(file), "\n")
+  end
+  local kept, dropped = {}, 0
+  -- Query patterns are separated by blank lines; drop any that conceal a @markup.link capture.
+  for _, block in ipairs(vim.split(table.concat(parts, "\n\n"), "\n\n", { plain = true })) do
+    if block:find("@markup.link\n  (#set! conceal", 1, true) then
+      dropped = dropped + 1
+    else
+      kept[#kept + 1] = block
+    end
+  end
+  -- Nothing matched means upstream changed the query shape; warn and keep the stock query.
+  if dropped == 0 then
+    vim.notify("markdown_inline link conceal patch matched nothing; upstream query changed", vim.log.levels.WARN)
+    return
+  end
+  vim.treesitter.query.set("markdown_inline", "highlights", table.concat(kept, "\n\n"))
+end)
+
 later(function()
   add({ "https://github.com/MeanderingProgrammer/render-markdown.nvim" })
   vim.api.nvim_set_hl(0, "RenderMarkdownStrikethrough", { strikethrough = true, default = true })
