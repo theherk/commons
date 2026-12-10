@@ -22,5 +22,5 @@ extensions:
     bundled: true
 settings:
   goose_provider: raicode
-  goose_model: anthropic/claude-sonnet-5-5
+  goose_model: google/gemini-4-neon
 prompt: "Handle the requested Nabu / notes operation."

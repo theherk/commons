@@ -62,6 +62,16 @@
       "max_tokens": 49536
     },
     {
+      "name": "google/gemini-4-hydrogen",
+      "context_limit": 1048576,
+      "max_tokens": 35536
+    },
+    {
+      "name": "google/gemini-4-neon",
+      "context_limit": 1048576,
+      "max_tokens": 35536
+    },
+    {
       "name": "microsoft-decision-1"
     },
     {
