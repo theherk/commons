@@ -57,7 +57,7 @@ keybinds {
         bind "p" { SwitchToMode "normal"; Run "zellij-project.fish" { floating true; close_on_exit true; pinned true; }; }
         bind "r" { SwitchToMode "normal"; Run "zellij-project.fish" "--active" { floating true; close_on_exit true; pinned true; }; }
         bind "t" { SwitchToMode "normal"; Run "obsidian-daily.sh" { floating true; close_on_exit true; x "17%"; y "4%"; width "66%"; height "65%"; pinned true; }; }
-        bind "y" { SwitchToMode "normal"; Run "fish" "-c" "source ~/.config/fish/conf.d/functions.fish; p -c" { floating true; close_on_exit true; }; }
+        bind "y" { SwitchToMode "normal"; Run "yanker.sh" { floating true; x "37%"; y "4%"; width "25%"; height "50%"; close_on_exit true; }; }
         bind "?" { LaunchOrFocusPlugin "zellij:about" { floating true; }; SwitchToMode "Normal"; }
     }
     tab {

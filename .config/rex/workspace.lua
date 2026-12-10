@@ -154,16 +154,49 @@ rex.action({
 
 rex.action({
   name = "project_copy",
-  title = "Copy Project Path…",
+  title = "Copy Path…",
   run = function(ctx, args)
-    local items = {}
-    for _, p in ipairs(projects()) do
-      items[#items + 1] = { id = p.path, title = p.id, icon = "folder" }
+    local kind = rex.ui.pick({
+      title = "Copy path",
+      items = {
+        { id = "projects", title = "projects", icon = "folder" },
+        { id = "notes", title = "notes", icon = "document" },
+      },
+    })
+    if kind == nil then return end
+
+    local path
+    if kind == "projects" then
+      local items = {}
+      for _, p in ipairs(projects()) do
+        items[#items + 1] = { id = p.path, title = p.id, icon = "folder" }
+      end
+      path = rex.ui.pick({ title = "Copy project path", items = items })
+    else
+      local vault = rex.ui.pick({
+        title = "Vault",
+        items = {
+          { id = "brain", title = "brain", icon = "folder" },
+          { id = "dnbrain", title = "dnbrain", icon = "folder" },
+        },
+      })
+      if vault == nil then return end
+      local script = util.HOME .. "/bin/yanker.sh"
+      local r = util.run({ script, "--list", vault }, { timeout = 30 })
+      if not (r and r.ok) then error("yanker.sh --list: " .. ((r and r.stderr) or "failed"), 0) end
+      local items = {}
+      for note in r.stdout:gmatch("[^\n]+") do
+        items[#items + 1] = { id = note, title = note, icon = "document" }
+      end
+      local note = rex.ui.pick({ title = vault, placeholder = "Filter", items = items })
+      if note == nil then return end
+      local root = util.run({ "obsidian", "vault=" .. vault, "vault", "info=path" })
+      if not (root and root.ok) then error("obsidian: " .. ((root and root.stderr) or "failed"), 0) end
+      path = root.stdout:gsub("%s+$", "") .. "/" .. note
     end
-    local dir = rex.ui.pick({ title = "Copy project path", items = items })
-    if dir == nil then return end
-    util.run({ "pbcopy" }, { stdin = dir })
-    return "Copied: " .. dir
+    if path == nil then return end
+    util.run({ "pbcopy" }, { stdin = path })
+    return "Copied: " .. path
   end,
 })
 
