@@ -17,7 +17,13 @@
       "alt+up",
       "<leader>["
     ],
-    "prompt.skills": "<leader>p"
+    "prompt.skills": "<leader>p",
+    "input.submit": "super+return",
+    "input.newline": [
+      "return",
+      "shift+return",
+      "ctrl+j"
+    ]
   },
   "prompt": {
     "paste": "full"

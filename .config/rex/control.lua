@@ -154,6 +154,7 @@ rex.action({
 
 -- Normal mode (no Rex mode active)
 
+rex.unbind("cmd+enter")
 rex.bind("cmd+s", "client.sidebar.toggle")
 rex.bind("ctrl+a", "client.mode.enter", { name = "tab" })
 rex.bind("ctrl+p", "client.mode.enter", { name = "pane" })
