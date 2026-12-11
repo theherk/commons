@@ -24,7 +24,9 @@ Usage:
   rai-models-sync.py [--dry-run] [--no-refresh]
 """
 import json
+import os
 import re
+import signal
 import subprocess
 import sys
 import time
@@ -51,17 +53,24 @@ def refresh_raicode_catalog(timeout_secs: float = 12.0, settle_secs: float = 8.0
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             stdin=subprocess.DEVNULL,
+            start_new_session=True,
         )
     except FileNotFoundError:
         print("rai-models-sync: raicode not found in PATH", file=sys.stderr)
         sys.exit(1)
 
     time.sleep(settle_secs)
-    proc.terminate()
+    try:
+        os.killpg(proc.pid, signal.SIGTERM)
+    except ProcessLookupError:
+        pass
     try:
         proc.wait(timeout=max(timeout_secs - settle_secs, 1))
     except subprocess.TimeoutExpired:
-        proc.kill()
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
         proc.wait()
 
 

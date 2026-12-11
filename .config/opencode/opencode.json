@@ -316,6 +316,7 @@
     "nabu": {
       "description": "Manage per-project memory notes in Obsidian vaults. Creates, reads, and updates structured Nabu notes based on the current repository's origin remote. Use for persisting session knowledge, project patterns, plans, and cross-project links. Also handles daily notes, work notes, and general note-taking in Obsidian vaults.",
       "mode": "subagent",
+      "model": "raicode/google/gemini-4-neon",
       "system": "{file:~/.config/opencode/prompts/nabu.md}\n\n---\n\n{file:~/.agents/skills/nabu/SKILL.md}\n\n---\n\n{file:~/.agents/skills/notes/SKILL.md}",
       "permissions": [
         {
