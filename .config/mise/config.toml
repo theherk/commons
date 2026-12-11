@@ -66,6 +66,7 @@ yq = "latest"
 "npm:corepack" = "latest"
 "npm:js-beautify" = "latest"
 "npm:stylelint" = "latest"
+just = "latest"
 
 [settings.cargo]
 binstall = false
