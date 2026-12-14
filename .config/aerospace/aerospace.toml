@@ -1,5 +1,7 @@
 config-version = 2
 
+experimental-native-tabs = true
+
 start-at-login = true
 after-login-command = []
 after-startup-command = []
