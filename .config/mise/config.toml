@@ -45,6 +45,9 @@ yq = "latest"
 
 # GitHub release backend (no registry shorthand)
 "github:agavra/tuicr" = "latest"
+"github:dlvhdr/gh-dash" = { version = "latest", bin = "gh-dash" }
+"github:dlvhdr/gh-enhance" = { version = "latest", bin = "gh-enhance" }
+"github:github/gh-actions-lock" = { version = "latest", bin = "gh-actions-lock" }
 
 # Go-backed tools
 "go:github.com/cweill/gotests/gotests" = "latest"
