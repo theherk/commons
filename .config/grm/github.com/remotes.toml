@@ -101,6 +101,19 @@ url = "https://github.com/MLFlexer/smart_workspace_switcher.wezterm.git"
 type = "https"
 
 [[trees.repos]]
+name = "theherk/terraform-aws-s3-anti-virus"
+
+[[trees.repos.remotes]]
+name = "origin"
+url = "git@github.com:theherk/terraform-aws-s3-anti-virus.git"
+type = "ssh"
+
+[[trees.repos.remotes]]
+name = "upstream"
+url = "https://github.com/trussworks/terraform-aws-s3-anti-virus.git"
+type = "https"
+
+[[trees.repos]]
 name = "theherk/tuicr"
 
 [[trees.repos.remotes]]
