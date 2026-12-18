@@ -1,4 +1,5 @@
-vim.opt.wrap = true
+vim.opt_local.wrap = true
+vim.opt_local.conceallevel = 2
 
 vim.keymap.set("i", "<c-l>", function()
   if not Obsidian then return end
